@@ -9,6 +9,47 @@
 
 ---
 
+## GitHubリポジトリの作成（初回のみ）
+
+### ステップ1: GitHubでリポジトリを作成
+
+1. GitHubダッシュボードで「New」ボタンをクリック
+2. リポジトリの設定を入力：
+   - **Repository name**: `kijunten-checker-webapp`（任意の名前）
+   - **Description**: `基準点チェッカー Webアプリケーション`（任意）
+   - **Public** または **Private** を選択
+3. ⚠️ **重要**: 初期化オプションはすべて外す（README、.gitignore、license）
+4. 「Create repository」をクリック
+
+### ステップ2: ローカルでGitを初期化してプッシュ
+
+```powershell
+# プロジェクトフォルダに移動
+cd kijunten_checker_webapp
+
+# Gitを初期化
+git init
+
+# すべてのファイルをステージング
+git add .
+
+# 初回コミット
+git commit -m "初期コミット: 基準点チェッカーWebアプリ"
+
+# メインブランチを設定
+git branch -M main
+
+# リモートリポジトリを追加（GitHubで作成したリポジトリのURLを使用）
+git remote add origin https://github.com/ユーザー名/kijunten-checker-webapp.git
+
+# GitHubにプッシュ
+git push -u origin main
+```
+
+> **注意**: `ユーザー名` の部分は実際のGitHubユーザー名に置き換えてください。
+
+---
+
 ## ホスティング環境の選択
 
 ### 推奨順位
