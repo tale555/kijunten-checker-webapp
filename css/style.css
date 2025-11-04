@@ -1,0 +1,876 @@
+/* 基本スタイル - 今後拡張予定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* 検索セクション */
+.search-section {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+#address-input {
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    width: 100%;
+}
+
+/* 住所入力タブ */
+.address-input-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #7f8c8d;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    margin-bottom: -2px;
+    position: relative;
+    z-index: 1;
+}
+
+.tab-btn:hover {
+    color: #3498db;
+}
+
+.tab-btn.active {
+    color: #3498db;
+    border-bottom-color: #3498db;
+    font-weight: bold;
+}
+
+/* 住所入力フォーム */
+.address-input-form {
+    display: block;
+}
+
+.dropdown-group {
+    margin-bottom: 15px;
+}
+
+.dropdown-group label {
+    display: block;
+    font-weight: bold;
+    color: #34495e;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.dropdown-group select,
+.dropdown-group input[type="text"],
+.dropdown-group input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* 数値入力のスピナーボタンを非表示 */
+.dropdown-group input[type="number"]::-webkit-inner-spin-button,
+.dropdown-group input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.dropdown-group input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.dropdown-group select:focus,
+.dropdown-group input[type="text"]:focus,
+.dropdown-group input[type="number"]:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* 住所入力警告メッセージ */
+.address-warning {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    color: #6c757d;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+#address-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+#address-input:disabled {
+    background-color: #ecf0f1;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* スマホでのタップ時のハイライトを無効化 */
+input, button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 24px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #2980b9;
+}
+
+.btn-primary:disabled {
+    background-color: #95a5a6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+/* リンクボタン */
+.btn-link {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, transform 0.1s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.btn-link:active {
+    transform: translateY(0);
+}
+
+.btn-link-share {
+    background-color: #95a5a6 !important;
+    font-weight: normal;
+}
+
+.btn-link-share:hover {
+    background-color: #7f8c8d !important;
+}
+
+/* リンクボタンコンテナ */
+.link-buttons {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link-buttons-left {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.link-buttons-right {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 768px) {
+    .link-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .link-buttons-left,
+    .link-buttons-right {
+        width: 100%;
+    }
+    
+    .btn-link {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* 結果セクション */
+.result-section {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.result-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #ecf0f1;
+    border-radius: 4px;
+}
+
+.map-container {
+    width: 100%;
+    height: 500px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* Leafletのマーカースタイル */
+.custom-marker {
+    background: transparent;
+    border: none;
+}
+
+/* 地図のコントロール位置の調整 */
+.leaflet-control-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* スマホ向けの地図コントロール調整 */
+@media (max-width: 768px) {
+    /* Leafletのズームコントロールのサイズ調整 */
+    .leaflet-control-zoom {
+        font-size: 18px;
+    }
+    
+    .leaflet-control-zoom a {
+        width: 34px;
+        height: 34px;
+        line-height: 34px;
+        font-size: 20px;
+    }
+    
+    /* ポップアップのフォントサイズ調整 */
+    .leaflet-popup-content {
+        font-size: 14px;
+    }
+    
+    /* アトリビューション（著作権表示）のフォントサイズ調整 */
+    .leaflet-control-attribution {
+        font-size: 10px;
+    }
+}
+
+.export-section {
+    text-align: center;
+}
+
+/* エラーセクション */
+.error-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.error-message {
+    color: #e74c3c;
+    padding: 15px;
+    background-color: #fadbd8;
+    border-radius: 4px;
+    white-space: pre-line; /* 改行を反映 */
+    line-height: 1.6;
+}
+
+.error-message::before {
+    content: "⚠️ ";
+    font-size: 1.2em;
+}
+
+/* フッター */
+footer {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+/* ローディング表示 */
+.loading-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #7f8c8d;
+    margin-top: 10px;
+}
+
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.map-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.map-container {
+    position: relative;
+}
+
+.loading-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+.map-loading p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* 結果情報の詳細スタイル */
+.result-info h3 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.result-info p {
+    margin: 5px 0;
+    color: #34495e;
+}
+
+.result-info .radius-info {
+    font-weight: bold;
+    color: #3498db;
+}
+
+.result-info .count-info {
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header {
+        margin-bottom: 20px;
+    }
+    
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 0.85rem;
+    }
+    
+    .search-section {
+        padding: 20px;
+    }
+    
+    .input-group {
+        gap: 12px;
+    }
+    
+    .input-group label {
+        font-size: 0.95rem;
+    }
+    
+    #address-input {
+        font-size: 16px; /* iOSでズーム防止 */
+        padding: 14px;
+    }
+    
+    .map-container {
+        height: 400px;
+        margin-bottom: 15px;
+    }
+    
+    .result-section {
+        padding: 20px;
+    }
+    
+    .result-info {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+    
+    .result-info h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+    
+    .result-info p {
+        margin: 4px 0;
+        font-size: 0.85rem;
+    }
+    
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        padding: 14px 24px;
+        font-size: 1rem;
+        min-height: 44px; /* タッチターゲットサイズ */
+    }
+    
+    .loading-indicator {
+        font-size: 0.9rem;
+    }
+    
+    .export-section {
+        margin-top: 15px;
+    }
+    
+    footer {
+        margin-top: 30px;
+        font-size: 0.8rem;
+    }
+}
+
+/* 小さなスマホ向け（480px以下） */
+@media (max-width: 480px) {
+    .container {
+        padding: 8px;
+    }
+    
+    header h1 {
+        font-size: 1.3rem;
+        margin-bottom: 5px;
+    }
+    
+    .subtitle {
+        font-size: 0.8rem;
+    }
+    
+    .search-section {
+        padding: 15px;
+    }
+    
+    .input-group {
+        gap: 10px;
+    }
+    
+    #address-input {
+        padding: 12px;
+        font-size: 16px;
+    }
+    
+    .map-container {
+        height: 350px;
+    }
+    
+    .result-section {
+        padding: 15px;
+    }
+    
+    .result-info {
+        padding: 10px;
+        font-size: 0.85rem;
+    }
+    
+    .result-info h3 {
+        font-size: 0.95rem;
+    }
+    
+    .result-info p {
+        font-size: 0.8rem;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+/* タッチデバイス向けの最適化 */
+@media (hover: none) and (pointer: coarse) {
+    /* タッチデバイス（スマホ・タブレット） */
+    .btn-primary:hover, .btn-secondary:hover {
+        /* ホバー効果を無効化（タッチデバイスでは不要） */
+    }
+    
+    /* タッチターゲットを大きく */
+    button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    input[type="text"] {
+        min-height: 44px;
+    }
+}
+
+/* 横向き（ランドスケープ）向けの調整 */
+@media (max-width: 768px) and (orientation: landscape) {
+    .map-container {
+        height: 300px;
+    }
+    
+    header {
+        margin-bottom: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.3rem;
+    }
+}
+
+/* 印刷用スタイル */
+@media print {
+    /* ページ設定：A4横向き */
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+    
+    /* 背景色を白に */
+    body {
+        background: white;
+        color: black;
+    }
+    
+    /* 検索セクションとボタンを非表示 */
+    .search-section,
+    .export-section,
+    button,
+    #search-btn,
+    #export-btn {
+        display: none !important;
+    }
+    
+    /* コンテナの余白を削除 */
+    .container {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+    }
+    
+    /* ヘッダーを簡潔に */
+    header {
+        margin-bottom: 10px;
+    }
+    
+    header h1 {
+        font-size: 18pt;
+        color: black;
+        margin-bottom: 5px;
+    }
+    
+    .subtitle {
+        font-size: 10pt;
+        color: #555;
+    }
+    
+    /* 結果セクション */
+    .result-section {
+        background: white;
+        box-shadow: none;
+        padding: 10px 0;
+        margin-bottom: 10px;
+    }
+    
+    .result-info {
+        background: white;
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-bottom: 10px;
+        page-break-inside: avoid; /* 改ページで分割されないように */
+    }
+    
+    .result-info h3 {
+        font-size: 14pt;
+        margin-bottom: 5px;
+        color: black;
+    }
+    
+    .result-info p {
+        font-size: 11pt;
+        margin: 3px 0;
+        color: black;
+    }
+    
+    /* 地図コンテナ */
+    .map-container {
+        height: auto;
+        min-height: 400pt; /* A4横向きの高さに合わせる */
+        border: 1px solid #ddd;
+        page-break-inside: avoid; /* 改ページで分割されないように */
+        margin-bottom: 10px;
+    }
+    
+    #map {
+        height: 400pt; /* 印刷時の地図の高さ */
+    }
+    
+    /* エラーメッセージを非表示（印刷時は不要） */
+    .error-section {
+        display: none !important;
+    }
+    
+    /* フッター */
+    footer {
+        margin-top: 10px;
+        font-size: 9pt;
+        color: #555;
+    }
+    
+    /* ローディング表示を非表示 */
+    .loading-indicator,
+    .map-loading {
+        display: none !important;
+    }
+    
+    /* Leafletのコントロールを非表示（印刷時は不要） */
+    .leaflet-control-container {
+        display: none !important;
+    }
+    
+    /* リンクの色を黒に（印刷時） */
+    a {
+        color: black;
+        text-decoration: none;
+    }
+}
+
+/* 検索履歴セクション */
+.search-history-section {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.history-header h3 {
+    font-size: 1rem;
+    color: #34495e;
+    margin: 0;
+}
+
+.history-toggle-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.history-toggle-btn:hover {
+    background-color: #e9ecef;
+}
+
+.history-toggle-icon {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.history-container {
+    margin-top: 10px;
+}
+
+.search-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: white;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.history-item:hover {
+    background-color: #f8f9fa;
+    border-color: #3498db;
+}
+
+.history-item-content {
+    flex: 1;
+}
+
+.history-item-address {
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.history-item-date {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+.history-item-delete {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    line-height: 1;
+}
+
+.history-item-delete:hover {
+    background-color: #ffeaea;
+}
+
+.history-empty {
+    text-align: center;
+    color: #7f8c8d;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+.history-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #dee2e6;
+}
+
+.btn-history-clear {
+    padding: 8px 16px;
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+.btn-history-clear:hover {
+    background-color: #c0392b;
+}
+
+@media (max-width: 768px) {
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .history-item-delete {
+        align-self: flex-end;
+        margin-top: 5px;
+    }
+}
+

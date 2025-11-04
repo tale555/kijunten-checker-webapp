@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [133.045352, 34.380335]
+      },
+      "properties": {
+        "name": "サンプル基準点1",
+        "height": 142,
+        "type": "テスト",
+        "prefecture": "広島県"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [133.046352, 34.381335]
+      },
+      "properties": {
+        "name": "サンプル基準点2",
+        "height": 150,
+        "type": "テスト",
+        "prefecture": "広島県"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [133.044352, 34.379335]
+      },
+      "properties": {
+        "name": "サンプル基準点3",
+        "height": 145,
+        "type": "テスト",
+        "prefecture": "広島県"
+      }
+    }
+  ]
+}
+

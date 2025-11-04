@@ -1,0 +1,56 @@
+# Apache向けの設定（キャッシュヘッダー）
+
+# HTMLファイルはキャッシュしない（常に最新版を取得）
+<FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+</FilesMatch>
+
+# CSS、JavaScriptファイルは1週間キャッシュ
+<FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+    ExpiresActive On
+    ExpiresDefault "access plus 1 week"
+</FilesMatch>
+
+# 画像ファイルは1ヶ月キャッシュ
+<FilesMatch "\.(jpg|jpeg|png|gif|ico|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+</FilesMatch>
+
+# GeoJSONデータファイルは1週間キャッシュ
+<FilesMatch "\.(geojson|json)$">
+    Header set Cache-Control "public, max-age=604800"
+    ExpiresActive On
+    ExpiresDefault "access plus 1 week"
+</FilesMatch>
+
+# GZIP圧縮を有効化（GeoJSONファイルも含む）
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/geo+json
+</IfModule>
+
+# ブラウザキャッシュの有効化
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType application/json "access plus 1 week"
+    ExpiresByType application/geo+json "access plus 1 week"
+</IfModule>
+
+# MIMEタイプの設定
+<IfModule mod_mime.c>
+    AddType application/javascript .js
+    AddType application/json .json
+    AddType application/geo+json .geojson
+</IfModule>
+

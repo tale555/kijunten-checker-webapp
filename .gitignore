@@ -1,0 +1,41 @@
+# OS生成ファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタ
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ログファイル
+*.log
+npm-debug.log*
+
+# 一時ファイル
+*.tmp
+*.temp
+
+# ビルド成果物（現在は不要だが将来用）
+dist/
+build/
+
+# 環境変数ファイル（将来用）
+.env
+.env.local
+.env.*.local
+
+# キャッシュ
+.cache/
+.parcel-cache/
+
+# テストファイル（本番環境には不要）
+test-*.html
+
+# Node.js（将来使用する場合）
+node_modules/
+package-lock.json
+yarn.lock
+

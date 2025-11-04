@@ -1,0 +1,45 @@
+# Cloudflare Pages向けのヘッダー設定
+
+# HTMLファイルはキャッシュしない
+/*.html
+  Cache-Control: no-cache, no-store, must-revalidate
+  Pragma: no-cache
+  Expires: 0
+
+# CSS、JavaScriptファイルは1週間キャッシュ
+/*.css
+  Cache-Control: public, max-age=604800
+
+/*.js
+  Cache-Control: public, max-age=604800
+
+# データファイルは1週間キャッシュ
+/data/*.geojson
+  Cache-Control: public, max-age=604800
+
+/data/*.json
+  Cache-Control: public, max-age=604800
+
+# 画像ファイルは1ヶ月キャッシュ
+/*.png
+  Cache-Control: public, max-age=2592000
+
+/*.jpg
+  Cache-Control: public, max-age=2592000
+
+/*.jpeg
+  Cache-Control: public, max-age=2592000
+
+/*.svg
+  Cache-Control: public, max-age=2592000
+
+/*.gif
+  Cache-Control: public, max-age=2592000
+
+# セキュリティヘッダー
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  X-XSS-Protection: 1; mode=block
+  Referrer-Policy: strict-origin-when-cross-origin
+
